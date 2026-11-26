@@ -1,4 +1,4 @@
-Shared instructions for every coding agent on my machines. Codex reads this file directly; Claude Code imports it from `~/.claude/CLAUDE.md`, which adds what is specific to Claude Code.
+Shared instructions for every coding agent on my machines. Codex reads this file directly, Antigravity reads it through a `~/.gemini/AGENTS.md` symlink, and Claude Code imports it from `~/.claude/CLAUDE.md`, which adds what is specific to Claude Code.
 
 # Cost / Billing
 
