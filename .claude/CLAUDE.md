@@ -20,21 +20,7 @@ in one afternoon, locking Fable out for the rest of the week.
 
 # Tool Usage - Skills
 
-**When you need to check what a skill contains or get guidance from it, invoke it with the `Skill` tool** - don't search the filesystem for skill files. The `Skill` tool is the correct way to access skill content.
-
-Example: If asked "does the <skill-name> skill have X?", do this:
-```
-<invoke name="Skill">
-  <parameter name="skill"><skill-name></parameter>
-</invoke>
-```
-
-NOT this:
-```
-<invoke name="Read">
-  <parameter name="file_path">~/.claude/skills/<skill-name>/SKILL.md</parameter>
-</invoke>
-```
+**When you need to check what a skill contains or get guidance from it, invoke it with the `Skill` tool** - don't read `SKILL.md` files directly from the filesystem.
 
 # Codex MCP Usage
 
@@ -59,6 +45,10 @@ Host-specific facts the server cannot know:
   value *overrides* that default -- so passing `workspace-write` "to be safe"
   silently restricts Codex below what this host intends. Pass one only when
   deliberately boxing a task in.
+- **Same defaults rule for `antigravity-swarm`:** it is started with
+  `--model gemini-4-neon-xhigh --dangerously-skip-permissions`. Don't pass
+  `model` or `dangerously_skip_permissions` unless deliberately overriding, and
+  don't start prompts with a `/` slash command.
 
 **Treat Codex as a competent coworker.** Do NOT paste full diffs, file contents,
 or large context into the Codex prompt. Codex has its own tools -- it can run
